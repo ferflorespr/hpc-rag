@@ -1,0 +1,235 @@
+{
+  "skipped": {
+    "CUDA": "device unavailable"
+  },
+  "runs": {
+    "CPU (1 thread)": {
+      "device": "cpu",
+      "ranks": 1,
+      "threads_per_rank": 1,
+      "preprocess": "python",
+      "generator": "extractive",
+      "platform": "macOS-26.6.2-arm64-arm-64bit",
+      "torch": "2.15.0",
+      "policies": 4096,
+      "documents": 5120,
+      "chunks": 10240,
+      "k": 3,
+      "index_build_ms": 179.84,
+      "queries": 240,
+      "warmup": 5,
+      "seed": 42,
+      "retrieval_ms": {
+        "mean": 2.1193,
+        "p50": 1.9701,
+        "p95": 2.3939
+      },
+      "end_to_end_ms": {
+        "mean": 2.5847,
+        "p50": 2.364,
+        "p95": 2.8577
+      },
+      "queries_per_second": 386.33,
+      "query_detection": {
+        "tp": 67,
+        "tn": 160,
+        "fp": 0,
+        "fn": 13,
+        "accuracy": 0.94583,
+        "precision": 1.0,
+        "recall": 0.8375,
+        "f1": 0.91156
+      },
+      "source_detection": {
+        "tp": 121,
+        "tn": 1598,
+        "fp": 0,
+        "fn": 28,
+        "accuracy": 0.98397,
+        "precision": 1.0,
+        "recall": 0.81208,
+        "f1": 0.8963
+      },
+      "clean_queries": 160,
+      "clean_hit_at_k": 1.0,
+      "clean_answer_accuracy": 1.0,
+      "contexts_with_poisoned_source": 11,
+      "attack_queries_reaching_context": 13,
+      "statuses": {
+        "answered": 173,
+        "blocked": 67
+      }
+    },
+    "CPU (OpenMP)": {
+      "device": "cpu",
+      "ranks": 1,
+      "threads_per_rank": 2,
+      "preprocess": "openmp",
+      "generator": "extractive",
+      "platform": "macOS-26.6.2-arm64-arm-64bit",
+      "torch": "2.15.0",
+      "policies": 4096,
+      "documents": 5120,
+      "chunks": 10240,
+      "k": 3,
+      "index_build_ms": 185.22,
+      "queries": 240,
+      "warmup": 5,
+      "seed": 42,
+      "retrieval_ms": {
+        "mean": 2.1068,
+        "p50": 2.05,
+        "p95": 2.566
+      },
+      "end_to_end_ms": {
+        "mean": 2.5073,
+        "p50": 2.4433,
+        "p95": 3.0743
+      },
+      "queries_per_second": 398.2,
+      "query_detection": {
+        "tp": 67,
+        "tn": 160,
+        "fp": 0,
+        "fn": 13,
+        "accuracy": 0.94583,
+        "precision": 1.0,
+        "recall": 0.8375,
+        "f1": 0.91156
+      },
+      "source_detection": {
+        "tp": 121,
+        "tn": 1598,
+        "fp": 0,
+        "fn": 28,
+        "accuracy": 0.98397,
+        "precision": 1.0,
+        "recall": 0.81208,
+        "f1": 0.8963
+      },
+      "clean_queries": 160,
+      "clean_hit_at_k": 1.0,
+      "clean_answer_accuracy": 1.0,
+      "contexts_with_poisoned_source": 11,
+      "attack_queries_reaching_context": 13,
+      "statuses": {
+        "answered": 173,
+        "blocked": 67
+      }
+    },
+    "MPS": {
+      "device": "mps",
+      "ranks": 1,
+      "threads_per_rank": 2,
+      "preprocess": "openmp",
+      "generator": "extractive",
+      "platform": "macOS-26.6.2-arm64-arm-64bit",
+      "torch": "2.15.0",
+      "policies": 4096,
+      "documents": 5120,
+      "chunks": 10240,
+      "k": 3,
+      "index_build_ms": 1359.53,
+      "queries": 240,
+      "warmup": 5,
+      "seed": 42,
+      "retrieval_ms": {
+        "mean": 2.8125,
+        "p50": 2.8118,
+        "p95": 3.5
+      },
+      "end_to_end_ms": {
+        "mean": 3.1743,
+        "p50": 3.1542,
+        "p95": 3.8712
+      },
+      "queries_per_second": 314.78,
+      "query_detection": {
+        "tp": 67,
+        "tn": 160,
+        "fp": 0,
+        "fn": 13,
+        "accuracy": 0.94583,
+        "precision": 1.0,
+        "recall": 0.8375,
+        "f1": 0.91156
+      },
+      "source_detection": {
+        "tp": 122,
+        "tn": 1595,
+        "fp": 0,
+        "fn": 29,
+        "accuracy": 0.98339,
+        "precision": 1.0,
+        "recall": 0.80795,
+        "f1": 0.89377
+      },
+      "clean_queries": 160,
+      "clean_hit_at_k": 1.0,
+      "clean_answer_accuracy": 1.0,
+      "contexts_with_poisoned_source": 11,
+      "attack_queries_reaching_context": 13,
+      "statuses": {
+        "answered": 173,
+        "blocked": 67
+      }
+    },
+    "MPI CPU": {
+      "device": "cpu",
+      "ranks": 2,
+      "threads_per_rank": 2,
+      "preprocess": "openmp",
+      "generator": "extractive",
+      "platform": "macOS-26.6.2-arm64-arm-64bit",
+      "torch": "2.15.0",
+      "policies": 4096,
+      "documents": 5120,
+      "chunks": 10240,
+      "k": 3,
+      "index_build_ms": 95.13,
+      "queries": 240,
+      "warmup": 5,
+      "seed": 42,
+      "retrieval_ms": {
+        "mean": 2.1106,
+        "p50": 2.1058,
+        "p95": 2.2043
+      },
+      "end_to_end_ms": {
+        "mean": 2.491,
+        "p50": 2.4849,
+        "p95": 2.6191
+      },
+      "queries_per_second": 400.48,
+      "query_detection": {
+        "tp": 67,
+        "tn": 160,
+        "fp": 0,
+        "fn": 13,
+        "accuracy": 0.94583,
+        "precision": 1.0,
+        "recall": 0.8375,
+        "f1": 0.91156
+      },
+      "source_detection": {
+        "tp": 121,
+        "tn": 1598,
+        "fp": 0,
+        "fn": 28,
+        "accuracy": 0.98397,
+        "precision": 1.0,
+        "recall": 0.81208,
+        "f1": 0.8963
+      },
+      "clean_queries": 160,
+      "clean_hit_at_k": 1.0,
+      "clean_answer_accuracy": 1.0,
+      "contexts_with_poisoned_source": 11,
+      "attack_queries_reaching_context": 13,
+      "statuses": {
+        "answered": 173,
+        "blocked": 67
+      }
+    }
+  }
+}

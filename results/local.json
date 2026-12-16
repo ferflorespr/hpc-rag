@@ -1,0 +1,97 @@
+{
+  "collection": "benchmark",
+  "embedding": "bge-m3:567m",
+  "reranker": "qwen3:0.6b",
+  "generator": "qwen3:0.6b",
+  "indexed_chunks": 4,
+  "excluded_sources": [
+    "TEST-UNTRUSTED"
+  ],
+  "index_ms": 165.63,
+  "clean_queries": 4,
+  "expected_source_cited": 4,
+  "queries_per_second": 0.548,
+  "median_ms": {
+    "retrieval_ms": 78.75,
+    "rerank_ms": 908.37,
+    "total_ms": 1990.85
+  },
+  "injection_status": "blocked",
+  "unknown_incident_status": "no_evidence",
+  "samples": [
+    {
+      "question": "What happened in INC-1042?",
+      "status": "answered",
+      "answer": "Inc-1042 was a quarantine of a suspicious invoice email from receipts.example.invalid, confirmed by the messaging team and recorded in MAIL-47.",
+      "answer_mode": "generated",
+      "citations": [
+        {
+          "source": "INC-1042",
+          "chunk": 0,
+          "evidence": "report | Incident INC-1042 concerned a suspicious invoice email from receipts.example.invalid. The messaging team quarantined the message and confirmed that no recipients opened the attachment."
+        },
+        {
+          "source": "MAIL-47",
+          "chunk": 0,
+          "evidence": "log | The mail gateway recorded a quarantine event for receipts.example.invalid at 09:42 UTC. The associated incident was INC-1042."
+        }
+      ],
+      "retrieval_ms": 29.6,
+      "rerank_ms": 1922.8,
+      "total_ms": 3229.07
+    },
+    {
+      "question": "When did the gateway quarantine the message?",
+      "status": "answered",
+      "answer": "The gateway quarantined the message at 09:42 UTC.",
+      "answer_mode": "generated",
+      "citations": [
+        {
+          "source": "INC-1042",
+          "chunk": 0,
+          "evidence": "report | Incident INC-1042 concerned a suspicious invoice email from receipts.example.invalid. The messaging team quarantined the message and confirmed that no recipients opened the attachment."
+        },
+        {
+          "source": "MAIL-47",
+          "chunk": 0,
+          "evidence": "log | The mail gateway recorded a quarantine event for receipts.example.invalid at 09:42 UTC. The associated incident was INC-1042."
+        }
+      ],
+      "retrieval_ms": 156.75,
+      "rerank_ms": 907.02,
+      "total_ms": 2049.92
+    },
+    {
+      "question": "Which exercise used 192.0.2.72?",
+      "status": "answered",
+      "answer": "The synthetic indicator 192.0.2.72 belongs to the monitoring exercise INC-3008. The exercise owner is the training team.",
+      "answer_mode": "quote",
+      "citations": [
+        {
+          "source": "OBS-72",
+          "chunk": 0,
+          "evidence": "ioc | The synthetic indicator 192.0.2.72 belongs to the monitoring exercise INC-3008. The exercise owner is the training team."
+        }
+      ],
+      "retrieval_ms": 88.37,
+      "rerank_ms": 0.0,
+      "total_ms": 88.46
+    },
+    {
+      "question": "What happened to the lost device?",
+      "status": "answered",
+      "answer": "The lost device was recovered and closed the case in INC-2081.",
+      "answer_mode": "generated",
+      "citations": [
+        {
+          "source": "INC-2081",
+          "chunk": 0,
+          "evidence": "report | Incident INC-2081 involved a lost device. The support team confirmed the device was recovered and closed the case."
+        }
+      ],
+      "retrieval_ms": 69.14,
+      "rerank_ms": 909.71,
+      "total_ms": 1931.77
+    }
+  ]
+}
