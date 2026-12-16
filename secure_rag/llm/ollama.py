@@ -69,11 +69,12 @@ def select(candidates, ids):
     return [candidates[i - 1] for i in dict.fromkeys(ids)]
 
 
-def rerank(query, candidates):
+def rerank(query, candidates, *, chat_fn=None):
+    run_chat = chat_fn or chat
     if len(candidates) == 1 and identifiers(query):
         # There is nothing to reorder. Use the exact match as evidence.
         return candidates
-    result = chat("Rank records from most to least relevant to the question. "
+    result = run_chat("Rank records from most to least relevant to the question. "
                   "Return the record numbers in ranking, most relevant first.",
                   query, candidates, {"ranking": numbers(len(candidates))})
     return select(candidates, result.get("ranking"))[:3]
@@ -84,7 +85,8 @@ def identifiers(text):
     return set(re.findall(pattern, text.lower()))
 
 
-def answer(query, ranked):
+def answer(query, ranked, *, chat_fn=None):
+    run_chat = chat_fn or chat
     if len(ranked) == 1 and identifiers(query):
         # A short exact match has an unambiguous citation. Preserve all its
         # context and identifiers without asking a model to regenerate them.
@@ -92,7 +94,7 @@ def answer(query, ranked):
         cited = ranked
         mode = "quote"
     else:
-        result = chat("Answer in one sentence. Copy incident IDs exactly. Cite supporting "
+        result = run_chat("Answer in one sentence. Copy incident IDs exactly. Cite supporting "
                       "record numbers in citations. Return empty citations when evidence "
                       "is insufficient.", query, ranked,
                       {"answer": {"type": "string"}, "citations": numbers(len(ranked))})

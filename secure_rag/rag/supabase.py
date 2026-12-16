@@ -84,11 +84,16 @@ def connection_params():
     return parameters(**json.loads(PROFILE.read_text()))
 
 
-def connect(password, params=None):
+def database_password():
+    return os.environ.get("SUPABASE_DB_PASSWORD", "")
+
+
+def connect(password=None, params=None):
     import psycopg
 
+    password = password or database_password()
     if not password:
-        raise ValueError("A database password is required")
+        raise ValueError("Set SUPABASE_DB_PASSWORD or supply a database password")
     return psycopg.connect(**(params or connection_params()), password=password,
                            connect_timeout=12, prepare_threshold=None)
 

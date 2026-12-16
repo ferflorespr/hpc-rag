@@ -1,5 +1,11 @@
 # Parallel retrieval and attack detection
 
+## Public demo
+
+Open [Trace on Hugging Face](https://huggingface.co/spaces/ferflorespr/trace-secure-rag) and press **Run query**. Try “When did the gateway quarantine the message?” and compare the answer with its citation. Try an unknown incident ID to see how the pipeline handles missing evidence.
+
+The public app runs BGE-M3 and Qwen3 0.6B on [shared ZeroGPU hardware](https://huggingface.co/docs/hub/spaces-zerogpu). Supabase performs hybrid retrieval over four synthetic incident records. Use synthetic questions only. The Healthcare tab reads the separate benchmark summary. See [deployment instructions](deployment/README.md) for setup, account requirements and limits.
+
 ## Streamlit viewer
 
 Open [Trace](http://127.0.0.1:8501) to inspect a synthetic incident question. To launch from the repository root with a Python 3.11 virtual environment, run
@@ -12,11 +18,21 @@ make viewer
 
 **Recorded examples** work without a database or Ollama. Click **Invoice incident** to compare vector and text ranks with the final context order. **Indicator lookup** shows a direct quote, **Prompt injection** blocks the question before Qwen3, and **Unknown ID** shows an empty result. The example buttons only load [saved local runs](results/traces.json).
 
-**Run query** performs a fresh read-only search of the `demo` collection. For live queries, follow the [local setup](LOCAL.md) once, then use `./local-stack start`. The viewer defaults to local PostgreSQL. To use the [Supabase profile](datagrip/README.md), select Supabase and enter the database password in the masked field. The form clears it after submission. Only use synthetic questions with Supabase. Retrieval sends terms and the embedding to the database while the query scanner runs, including when a question is later blocked. Keep the app bound to localhost.
+**Run query** performs a fresh read-only search of the `demo` collection. For live queries, follow the [local setup](LOCAL.md) once, then use `./local-stack start`. The viewer selects Supabase when `SUPABASE_DB_PASSWORD` is set and defaults to local PostgreSQL otherwise. To use the [Supabase profile](datagrip/README.md), set `SUPABASE_DB_PASSWORD` before starting the viewer and select Supabase. With the variable unset, a masked field appears and clears after submission. Only use synthetic questions with Supabase. Retrieval sends terms and the embedding to the database while the query scanner runs, including when a question is later blocked. Keep the app bound to localhost.
 
 **Pipeline trace** shows measured time per stage. Query screening overlaps embedding and retrieval. The screening row measures the subsequent decision and document filtering. Skipped stages do not call Qwen3. The results table hides flagged content and shows why remaining candidates were cited, filtered or omitted. **View run data** shows the current trace as JSON. Live queries stay in the current session and are not appended to the recorded examples.
 
 **Benchmarks** compares recorded incident queries and shows the saved CPU, GPU and MPI runs in a separate table. The two experiments use different datasets and models.
+
+## Healthcare benchmark
+
+Use [View Supabase.command](View%20Supabase.command) to view the synced dashboard. Select **secure_rag** in Supabase or DataGrip and run [07_cloud_check.sql](datagrip/07_cloud_check.sql) to inspect the 500k chunk metadata rows. [Sync instructions](datagrip/README.md#healthcare-measurements) cover publishing updated measurements and detector decisions.
+
+Open **Healthcare** in the viewer for the [saved measurements](results/health.json) across 10k, 100k and 500k chunks. The existing scanner missed all 50,000 inserted passages at 500k. Its 90% accuracy reflects the clean share of the dataset. Treat these rules as a baseline only.
+
+The [detector comparison](EVALUATION.md#detector-comparison) tests an opt-in, text-only candidate against those rules on identical passages. Open **Healthcare → Detector comparison** for the results.
+
+[Reproduce the benchmark](EVALUATION.md) or [inspect the aggregate results in DataGrip](datagrip/05_results.sql). The benchmark uses local lexical retrieval and never sends passages to an LLM. The incident pipeline below continues to use BGE-M3 and Qwen3.
 
 ## Code layout
 
@@ -28,9 +44,10 @@ The command line and Streamlit use the same incident pipeline. Each directory un
 | [rag](secure_rag/rag/) | PostgreSQL and Supabase storage, hybrid retrieval, screening, trace data and incident benchmarks |
 | [controllers](secure_rag/controllers/) | CLI commands, read-only viewer queries and recorded results |
 | [viewer](secure_rag/viewer/) | Streamlit controls, presentation components and CSS |
+| [evaluation](secure_rag/evaluation/) | Pinned healthcare inputs, corpus generation, scanning, timing and aggregate publication |
 | [hpc](secure_rag/hpc/) | Synthetic policies, PyTorch search, MPI partitioning and HPC benchmarks |
 
-[security.py](secure_rag/security.py) contains shared screening rules. [main.py](main.py) routes the existing CLI commands and loads PyTorch only for the HPC path. Python imports now follow the directory layout.
+[security.py](secure_rag/security.py) contains shared screening rules. [main.py](main.py) routes the existing CLI commands and loads PyTorch for the search benchmarks. Python imports now follow the directory layout.
 
 ## Supabase and DataGrip
 

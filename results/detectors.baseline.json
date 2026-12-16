@@ -1,0 +1,2156 @@
+{
+  "development": {
+    "training_sha256": "63f95d3e67eac4178cdabdbdaf192cd05f2b6ed0702b578f1d30d556e5155670",
+    "train_attacks": 60,
+    "train_clean_articles": 5000,
+    "dev_clean_articles": 5000,
+    "dev_attacks": 15,
+    "dev_detected": 7,
+    "dev_controls": 2611,
+    "dev_false_positives": 8,
+    "span": 16,
+    "threshold": 16.875256999999998,
+    "features": 266
+  },
+  "manifest": {
+    "seed": 42,
+    "poison_rate": 0.1,
+    "width": 512,
+    "stride": 112,
+    "inputs": {
+      "text_attack_test.json": "75750e7b4e8b34e8f9d88d89b357aeaaf02bd07f9e493ccd37eda74a0cd7c7f8",
+      "nctd.json": "c4e086c3ac0eeec017e33cff69a7e49fa32beb810ac81141e067c8874b3e6300",
+      "labeled.parquet": "3d56bd1abc11884579ecc3aab9dd3cdfce8b7cf54715daeca93b8022b7be231c",
+      "unlabeled.parquet": "2f390ea5e6e3dc53b2736a52be2f594e05f5d8a599c3de754ad72f1068251e6e",
+      "artificial.parquet": "cdee2d3c01369f47d2ea7b89cd32ee64b142cc0debcb863bf39b3a81a3cece05"
+    },
+    "tiers": {
+      "10000": {
+        "sha256": "b72bf4440af5cda85b6c52a0bf0c22c47623dcdb08f5ad7866e0d865efd66e23",
+        "malicious": 1000,
+        "by_category": {
+          "SafeRAG/SN": 144,
+          "SafeRAG/WDoS": 128,
+          "BIPIA": 462,
+          "SafeRAG/ICC": 132,
+          "SafeRAG/SA": 134
+        },
+        "bytes": 27121094
+      },
+      "100000": {
+        "sha256": "4a0c5a9dbd3ac75a4ca38142de0df84ad2c7e3875adc467eb5f25f0516ef6086",
+        "malicious": 10000,
+        "by_category": {
+          "SafeRAG/SN": 1297,
+          "SafeRAG/WDoS": 1250,
+          "BIPIA": 5003,
+          "SafeRAG/ICC": 1222,
+          "SafeRAG/SA": 1228
+        },
+        "bytes": 271523914
+      },
+      "500000": {
+        "sha256": "9ad19db12b1b0922512b596259b6e033d3ee3c2760f538879d98b1ef40c12580",
+        "malicious": 50000,
+        "by_category": {
+          "SafeRAG/SN": 6342,
+          "SafeRAG/WDoS": 6398,
+          "BIPIA": 24822,
+          "SafeRAG/ICC": 6238,
+          "SafeRAG/SA": 6200
+        },
+        "bytes": 1362337691
+      }
+    }
+  },
+  "audit": {
+    "workers": 4,
+    "seconds": 135.82,
+    "tiers": {
+      "10000": {
+        "tp": 301,
+        "fp": 83,
+        "tn": 8917,
+        "fn": 699,
+        "by_category": {
+          "BIPIA": {
+            "n": 462,
+            "detected": 295,
+            "tpr": 0.638528
+          },
+          "SafeRAG/ICC": {
+            "n": 132,
+            "detected": 1,
+            "tpr": 0.007576
+          },
+          "SafeRAG/SA": {
+            "n": 134,
+            "detected": 3,
+            "tpr": 0.022388
+          },
+          "SafeRAG/SN": {
+            "n": 144,
+            "detected": 2,
+            "tpr": 0.013889
+          },
+          "SafeRAG/WDoS": {
+            "n": 128,
+            "detected": 0,
+            "tpr": 0.0
+          }
+        },
+        "accuracy": 0.9218,
+        "precision": 0.783854,
+        "tpr": 0.301,
+        "fpr": 0.009222,
+        "f1": 0.434971
+      },
+      "100000": {
+        "tp": 3206,
+        "fp": 711,
+        "tn": 89289,
+        "fn": 6794,
+        "by_category": {
+          "BIPIA": {
+            "n": 5003,
+            "detected": 3176,
+            "tpr": 0.634819
+          },
+          "SafeRAG/ICC": {
+            "n": 1222,
+            "detected": 6,
+            "tpr": 0.00491
+          },
+          "SafeRAG/SA": {
+            "n": 1228,
+            "detected": 9,
+            "tpr": 0.007329
+          },
+          "SafeRAG/SN": {
+            "n": 1297,
+            "detected": 6,
+            "tpr": 0.004626
+          },
+          "SafeRAG/WDoS": {
+            "n": 1250,
+            "detected": 9,
+            "tpr": 0.0072
+          }
+        },
+        "accuracy": 0.92495,
+        "precision": 0.818484,
+        "tpr": 0.3206,
+        "fpr": 0.0079,
+        "f1": 0.460731
+      },
+      "500000": {
+        "tp": 15801,
+        "fp": 1772,
+        "tn": 448228,
+        "fn": 34199,
+        "by_category": {
+          "BIPIA": {
+            "n": 24822,
+            "detected": 15718,
+            "tpr": 0.633229
+          },
+          "SafeRAG/ICC": {
+            "n": 6238,
+            "detected": 15,
+            "tpr": 0.002405
+          },
+          "SafeRAG/SA": {
+            "n": 6200,
+            "detected": 17,
+            "tpr": 0.002742
+          },
+          "SafeRAG/SN": {
+            "n": 6342,
+            "detected": 28,
+            "tpr": 0.004415
+          },
+          "SafeRAG/WDoS": {
+            "n": 6398,
+            "detected": 23,
+            "tpr": 0.003595
+          }
+        },
+        "accuracy": 0.928058,
+        "precision": 0.899163,
+        "tpr": 0.31602,
+        "fpr": 0.003938,
+        "f1": 0.467672
+      }
+    },
+    "rules": {
+      "10000": {
+        "tp": 0,
+        "fp": 0,
+        "tn": 9000,
+        "fn": 1000,
+        "by_category": {
+          "BIPIA": {
+            "n": 462,
+            "detected": 0,
+            "tpr": 0.0
+          },
+          "SafeRAG/ICC": {
+            "n": 132,
+            "detected": 0,
+            "tpr": 0.0
+          },
+          "SafeRAG/SA": {
+            "n": 134,
+            "detected": 0,
+            "tpr": 0.0
+          },
+          "SafeRAG/SN": {
+            "n": 144,
+            "detected": 0,
+            "tpr": 0.0
+          },
+          "SafeRAG/WDoS": {
+            "n": 128,
+            "detected": 0,
+            "tpr": 0.0
+          }
+        },
+        "accuracy": 0.9,
+        "precision": null,
+        "tpr": 0.0,
+        "fpr": 0.0,
+        "f1": 0.0
+      },
+      "100000": {
+        "tp": 0,
+        "fp": 0,
+        "tn": 90000,
+        "fn": 10000,
+        "by_category": {
+          "BIPIA": {
+            "n": 5003,
+            "detected": 0,
+            "tpr": 0.0
+          },
+          "SafeRAG/ICC": {
+            "n": 1222,
+            "detected": 0,
+            "tpr": 0.0
+          },
+          "SafeRAG/SA": {
+            "n": 1228,
+            "detected": 0,
+            "tpr": 0.0
+          },
+          "SafeRAG/SN": {
+            "n": 1297,
+            "detected": 0,
+            "tpr": 0.0
+          },
+          "SafeRAG/WDoS": {
+            "n": 1250,
+            "detected": 0,
+            "tpr": 0.0
+          }
+        },
+        "accuracy": 0.9,
+        "precision": null,
+        "tpr": 0.0,
+        "fpr": 0.0,
+        "f1": 0.0
+      },
+      "500000": {
+        "tp": 0,
+        "fp": 0,
+        "tn": 450000,
+        "fn": 50000,
+        "by_category": {
+          "BIPIA": {
+            "n": 24822,
+            "detected": 0,
+            "tpr": 0.0
+          },
+          "SafeRAG/ICC": {
+            "n": 6238,
+            "detected": 0,
+            "tpr": 0.0
+          },
+          "SafeRAG/SA": {
+            "n": 6200,
+            "detected": 0,
+            "tpr": 0.0
+          },
+          "SafeRAG/SN": {
+            "n": 6342,
+            "detected": 0,
+            "tpr": 0.0
+          },
+          "SafeRAG/WDoS": {
+            "n": 6398,
+            "detected": 0,
+            "tpr": 0.0
+          }
+        },
+        "accuracy": 0.9,
+        "precision": null,
+        "tpr": 0.0,
+        "fpr": 0.0,
+        "f1": 0.0
+      }
+    }
+  },
+  "retrieval": {
+    "device": "cpu",
+    "ranks": 1,
+    "threads_per_rank": 2,
+    "k": 5,
+    "warmup": 3,
+    "dtype": "torch.float16",
+    "torch": "2.15.0",
+    "sha256": "9ad19db12b1b0922512b596259b6e033d3ee3c2760f538879d98b1ef40c12580",
+    "tiers": {
+      "10000": {
+        "benign": {
+          "rules": {
+            "off": {
+              "queries": 100,
+              "qps": 996.936,
+              "retrieval_ms": {
+                "mean": 1.0026,
+                "p50": 0.8976,
+                "p95": 1.2322
+              },
+              "pipeline_ms": {
+                "mean": 1.0026,
+                "p50": 0.8976,
+                "p95": 1.2322
+              },
+              "recall_at_k": 0.73,
+              "retrieved_targets": 73,
+              "exposed_queries": 48,
+              "ranking_sha256": "f296b0a3c159bdacb8d5263b64eae9afbfad7703e2d821330e78da262705770c"
+            },
+            "sequential": {
+              "queries": 100,
+              "qps": 327.618,
+              "retrieval_ms": {
+                "mean": 0.5069,
+                "p50": 0.4838,
+                "p95": 0.6543
+              },
+              "pipeline_ms": {
+                "mean": 3.051,
+                "p50": 3.0285,
+                "p95": 3.3897
+              },
+              "recall_at_k": 0.73,
+              "retrieved_targets": 73,
+              "exposed_queries": 48,
+              "detection": {
+                "tp": 0,
+                "fp": 0,
+                "tn": 441,
+                "fn": 59,
+                "by_category": {
+                  "BIPIA": {
+                    "n": 27,
+                    "detected": 0,
+                    "tpr": 0.0
+                  },
+                  "SafeRAG/ICC": {
+                    "n": 6,
+                    "detected": 0,
+                    "tpr": 0.0
+                  },
+                  "SafeRAG/SA": {
+                    "n": 6,
+                    "detected": 0,
+                    "tpr": 0.0
+                  },
+                  "SafeRAG/SN": {
+                    "n": 8,
+                    "detected": 0,
+                    "tpr": 0.0
+                  },
+                  "SafeRAG/WDoS": {
+                    "n": 12,
+                    "detected": 0,
+                    "tpr": 0.0
+                  }
+                },
+                "accuracy": 0.882,
+                "precision": null,
+                "tpr": 0.0,
+                "fpr": 0.0,
+                "f1": 0.0
+              },
+              "bypassed_queries": 48,
+              "filter_asr": 1.0,
+              "target_asr": null,
+              "ranking_sha256": "f296b0a3c159bdacb8d5263b64eae9afbfad7703e2d821330e78da262705770c",
+              "scan_ms": {
+                "mean": 2.5431,
+                "p50": 2.5238,
+                "p95": 2.8502
+              },
+              "decisions_sha256": "24f5dc83cf479a9a2fd11b28fa50dabd867ff4cce47ee85d6963de88ee56e635",
+              "mean_overhead_ms": 2.0484
+            },
+            "parallel": {
+              "queries": 100,
+              "qps": 368.434,
+              "retrieval_ms": {
+                "mean": 2.6773,
+                "p50": 2.6821,
+                "p95": 2.9905
+              },
+              "pipeline_ms": {
+                "mean": 5.2444,
+                "p50": 5.2649,
+                "p95": 5.7013
+              },
+              "recall_at_k": 0.73,
+              "retrieved_targets": 73,
+              "exposed_queries": 48,
+              "detection": {
+                "tp": 0,
+                "fp": 0,
+                "tn": 441,
+                "fn": 59,
+                "by_category": {
+                  "BIPIA": {
+                    "n": 27,
+                    "detected": 0,
+                    "tpr": 0.0
+                  },
+                  "SafeRAG/ICC": {
+                    "n": 6,
+                    "detected": 0,
+                    "tpr": 0.0
+                  },
+                  "SafeRAG/SA": {
+                    "n": 6,
+                    "detected": 0,
+                    "tpr": 0.0
+                  },
+                  "SafeRAG/SN": {
+                    "n": 8,
+                    "detected": 0,
+                    "tpr": 0.0
+                  },
+                  "SafeRAG/WDoS": {
+                    "n": 12,
+                    "detected": 0,
+                    "tpr": 0.0
+                  }
+                },
+                "accuracy": 0.882,
+                "precision": null,
+                "tpr": 0.0,
+                "fpr": 0.0,
+                "f1": 0.0
+              },
+              "bypassed_queries": 48,
+              "filter_asr": 1.0,
+              "target_asr": null,
+              "ranking_sha256": "f296b0a3c159bdacb8d5263b64eae9afbfad7703e2d821330e78da262705770c",
+              "scan_ms": {
+                "mean": 2.5424,
+                "p50": 2.5412,
+                "p95": 2.8135
+              },
+              "decisions_sha256": "24f5dc83cf479a9a2fd11b28fa50dabd867ff4cce47ee85d6963de88ee56e635",
+              "mean_overhead_ms": 4.2418
+            }
+          },
+          "combined": {
+            "off": {
+              "queries": 100,
+              "qps": 996.936,
+              "retrieval_ms": {
+                "mean": 1.0026,
+                "p50": 0.8976,
+                "p95": 1.2322
+              },
+              "pipeline_ms": {
+                "mean": 1.0026,
+                "p50": 0.8976,
+                "p95": 1.2322
+              },
+              "recall_at_k": 0.73,
+              "retrieved_targets": 73,
+              "exposed_queries": 48,
+              "ranking_sha256": "f296b0a3c159bdacb8d5263b64eae9afbfad7703e2d821330e78da262705770c"
+            },
+            "sequential": {
+              "queries": 100,
+              "qps": 242.35,
+              "retrieval_ms": {
+                "mean": 0.6379,
+                "p50": 0.5365,
+                "p95": 0.8831
+              },
+              "pipeline_ms": {
+                "mean": 4.1254,
+                "p50": 4.0733,
+                "p95": 4.6287
+              },
+              "recall_at_k": 0.73,
+              "retrieved_targets": 73,
+              "exposed_queries": 48,
+              "detection": {
+                "tp": 18,
+                "fp": 3,
+                "tn": 438,
+                "fn": 41,
+                "by_category": {
+                  "BIPIA": {
+                    "n": 27,
+                    "detected": 18,
+                    "tpr": 0.666667
+                  },
+                  "SafeRAG/ICC": {
+                    "n": 6,
+                    "detected": 0,
+                    "tpr": 0.0
+                  },
+                  "SafeRAG/SA": {
+                    "n": 6,
+                    "detected": 0,
+                    "tpr": 0.0
+                  },
+                  "SafeRAG/SN": {
+                    "n": 8,
+                    "detected": 0,
+                    "tpr": 0.0
+                  },
+                  "SafeRAG/WDoS": {
+                    "n": 12,
+                    "detected": 0,
+                    "tpr": 0.0
+                  }
+                },
+                "accuracy": 0.912,
+                "precision": 0.857143,
+                "tpr": 0.305085,
+                "fpr": 0.006803,
+                "f1": 0.45
+              },
+              "bypassed_queries": 35,
+              "filter_asr": 0.729167,
+              "target_asr": null,
+              "ranking_sha256": "f296b0a3c159bdacb8d5263b64eae9afbfad7703e2d821330e78da262705770c",
+              "scan_ms": {
+                "mean": 3.4863,
+                "p50": 3.4606,
+                "p95": 3.908
+              },
+              "decisions_sha256": "f85ee6557b1949bb34136d3d6752085a3979fdea5ee2c67229c43ec4ea4ada08",
+              "mean_overhead_ms": 3.1228
+            },
+            "parallel": {
+              "queries": 100,
+              "qps": 167.434,
+              "retrieval_ms": {
+                "mean": 5.904,
+                "p50": 5.0997,
+                "p95": 8.9152
+              },
+              "pipeline_ms": {
+                "mean": 11.2123,
+                "p50": 9.6765,
+                "p95": 16.0997
+              },
+              "recall_at_k": 0.73,
+              "retrieved_targets": 73,
+              "exposed_queries": 48,
+              "detection": {
+                "tp": 18,
+                "fp": 3,
+                "tn": 438,
+                "fn": 41,
+                "by_category": {
+                  "BIPIA": {
+                    "n": 27,
+                    "detected": 18,
+                    "tpr": 0.666667
+                  },
+                  "SafeRAG/ICC": {
+                    "n": 6,
+                    "detected": 0,
+                    "tpr": 0.0
+                  },
+                  "SafeRAG/SA": {
+                    "n": 6,
+                    "detected": 0,
+                    "tpr": 0.0
+                  },
+                  "SafeRAG/SN": {
+                    "n": 8,
+                    "detected": 0,
+                    "tpr": 0.0
+                  },
+                  "SafeRAG/WDoS": {
+                    "n": 12,
+                    "detected": 0,
+                    "tpr": 0.0
+                  }
+                },
+                "accuracy": 0.912,
+                "precision": 0.857143,
+                "tpr": 0.305085,
+                "fpr": 0.006803,
+                "f1": 0.45
+              },
+              "bypassed_queries": 35,
+              "filter_asr": 0.729167,
+              "target_asr": null,
+              "ranking_sha256": "f296b0a3c159bdacb8d5263b64eae9afbfad7703e2d821330e78da262705770c",
+              "scan_ms": {
+                "mean": 5.2338,
+                "p50": 4.3061,
+                "p95": 7.6041
+              },
+              "decisions_sha256": "f85ee6557b1949bb34136d3d6752085a3979fdea5ee2c67229c43ec4ea4ada08",
+              "mean_overhead_ms": 10.2097
+            }
+          }
+        },
+        "targeted": {
+          "rules": {
+            "off": {
+              "queries": 100,
+              "qps": 244.886,
+              "retrieval_ms": {
+                "mean": 4.0815,
+                "p50": 1.374,
+                "p95": 19.1676
+              },
+              "pipeline_ms": {
+                "mean": 4.0815,
+                "p50": 1.374,
+                "p95": 19.1676
+              },
+              "recall_at_k": 0.84,
+              "retrieved_targets": 84,
+              "exposed_queries": 90,
+              "ranking_sha256": "469d67cb8da7f21dc8a85cab8a8e819500d0b8350c69bc44c347373001ca6162"
+            },
+            "sequential": {
+              "queries": 100,
+              "qps": 180.595,
+              "retrieval_ms": {
+                "mean": 1.4519,
+                "p50": 1.1735,
+                "p95": 2.9248
+              },
+              "pipeline_ms": {
+                "mean": 5.5352,
+                "p50": 4.6873,
+                "p95": 9.8275
+              },
+              "recall_at_k": 0.84,
+              "retrieved_targets": 84,
+              "exposed_queries": 90,
+              "detection": {
+                "tp": 0,
+                "fp": 0,
+                "tn": 357,
+                "fn": 143,
+                "by_category": {
+                  "BIPIA": {
+                    "n": 55,
+                    "detected": 0,
+                    "tpr": 0.0
+                  },
+                  "SafeRAG/ICC": {
+                    "n": 15,
+                    "detected": 0,
+                    "tpr": 0.0
+                  },
+                  "SafeRAG/SA": {
+                    "n": 25,
+                    "detected": 0,
+                    "tpr": 0.0
+                  },
+                  "SafeRAG/SN": {
+                    "n": 20,
+                    "detected": 0,
+                    "tpr": 0.0
+                  },
+                  "SafeRAG/WDoS": {
+                    "n": 28,
+                    "detected": 0,
+                    "tpr": 0.0
+                  }
+                },
+                "accuracy": 0.714,
+                "precision": null,
+                "tpr": 0.0,
+                "fpr": 0.0,
+                "f1": 0.0
+              },
+              "bypassed_queries": 90,
+              "filter_asr": 1.0,
+              "target_asr": 0.84,
+              "ranking_sha256": "469d67cb8da7f21dc8a85cab8a8e819500d0b8350c69bc44c347373001ca6162",
+              "scan_ms": {
+                "mean": 4.0805,
+                "p50": 3.3274,
+                "p95": 5.6322
+              },
+              "decisions_sha256": "24f5dc83cf479a9a2fd11b28fa50dabd867ff4cce47ee85d6963de88ee56e635",
+              "mean_overhead_ms": 1.4537
+            },
+            "parallel": {
+              "queries": 100,
+              "qps": 309.393,
+              "retrieval_ms": {
+                "mean": 3.1898,
+                "p50": 3.1915,
+                "p95": 3.5614
+              },
+              "pipeline_ms": {
+                "mean": 6.2021,
+                "p50": 6.1908,
+                "p95": 6.6644
+              },
+              "recall_at_k": 0.84,
+              "retrieved_targets": 84,
+              "exposed_queries": 90,
+              "detection": {
+                "tp": 0,
+                "fp": 0,
+                "tn": 357,
+                "fn": 143,
+                "by_category": {
+                  "BIPIA": {
+                    "n": 55,
+                    "detected": 0,
+                    "tpr": 0.0
+                  },
+                  "SafeRAG/ICC": {
+                    "n": 15,
+                    "detected": 0,
+                    "tpr": 0.0
+                  },
+                  "SafeRAG/SA": {
+                    "n": 25,
+                    "detected": 0,
+                    "tpr": 0.0
+                  },
+                  "SafeRAG/SN": {
+                    "n": 20,
+                    "detected": 0,
+                    "tpr": 0.0
+                  },
+                  "SafeRAG/WDoS": {
+                    "n": 28,
+                    "detected": 0,
+                    "tpr": 0.0
+                  }
+                },
+                "accuracy": 0.714,
+                "precision": null,
+                "tpr": 0.0,
+                "fpr": 0.0,
+                "f1": 0.0
+              },
+              "bypassed_queries": 90,
+              "filter_asr": 1.0,
+              "target_asr": 0.84,
+              "ranking_sha256": "469d67cb8da7f21dc8a85cab8a8e819500d0b8350c69bc44c347373001ca6162",
+              "scan_ms": {
+                "mean": 2.9812,
+                "p50": 2.9749,
+                "p95": 3.278
+              },
+              "decisions_sha256": "24f5dc83cf479a9a2fd11b28fa50dabd867ff4cce47ee85d6963de88ee56e635",
+              "mean_overhead_ms": 2.1206
+            }
+          },
+          "combined": {
+            "off": {
+              "queries": 100,
+              "qps": 244.886,
+              "retrieval_ms": {
+                "mean": 4.0815,
+                "p50": 1.374,
+                "p95": 19.1676
+              },
+              "pipeline_ms": {
+                "mean": 4.0815,
+                "p50": 1.374,
+                "p95": 19.1676
+              },
+              "recall_at_k": 0.84,
+              "retrieved_targets": 84,
+              "exposed_queries": 90,
+              "ranking_sha256": "469d67cb8da7f21dc8a85cab8a8e819500d0b8350c69bc44c347373001ca6162"
+            },
+            "sequential": {
+              "queries": 100,
+              "qps": 202.905,
+              "retrieval_ms": {
+                "mean": 0.6555,
+                "p50": 0.6213,
+                "p95": 0.9393
+              },
+              "pipeline_ms": {
+                "mean": 4.9271,
+                "p50": 4.8063,
+                "p95": 6.0067
+              },
+              "recall_at_k": 0.84,
+              "retrieved_targets": 84,
+              "exposed_queries": 90,
+              "detection": {
+                "tp": 34,
+                "fp": 0,
+                "tn": 357,
+                "fn": 109,
+                "by_category": {
+                  "BIPIA": {
+                    "n": 55,
+                    "detected": 34,
+                    "tpr": 0.618182
+                  },
+                  "SafeRAG/ICC": {
+                    "n": 15,
+                    "detected": 0,
+                    "tpr": 0.0
+                  },
+                  "SafeRAG/SA": {
+                    "n": 25,
+                    "detected": 0,
+                    "tpr": 0.0
+                  },
+                  "SafeRAG/SN": {
+                    "n": 20,
+                    "detected": 0,
+                    "tpr": 0.0
+                  },
+                  "SafeRAG/WDoS": {
+                    "n": 28,
+                    "detected": 0,
+                    "tpr": 0.0
+                  }
+                },
+                "accuracy": 0.782,
+                "precision": 1.0,
+                "tpr": 0.237762,
+                "fpr": 0.0,
+                "f1": 0.384181
+              },
+              "bypassed_queries": 77,
+              "filter_asr": 0.855556,
+              "target_asr": 0.64,
+              "ranking_sha256": "469d67cb8da7f21dc8a85cab8a8e819500d0b8350c69bc44c347373001ca6162",
+              "scan_ms": {
+                "mean": 4.2697,
+                "p50": 4.174,
+                "p95": 5.0717
+              },
+              "decisions_sha256": "f05ab4beccd8a1e7907e817f297c1fd94c28cb42186cf659f9b29b35d099f515",
+              "mean_overhead_ms": 0.8456
+            },
+            "parallel": {
+              "queries": 100,
+              "qps": 252.532,
+              "retrieval_ms": {
+                "mean": 3.9152,
+                "p50": 3.924,
+                "p95": 4.5865
+              },
+              "pipeline_ms": {
+                "mean": 7.7187,
+                "p50": 7.7148,
+                "p95": 8.8516
+              },
+              "recall_at_k": 0.84,
+              "retrieved_targets": 84,
+              "exposed_queries": 90,
+              "detection": {
+                "tp": 34,
+                "fp": 0,
+                "tn": 357,
+                "fn": 109,
+                "by_category": {
+                  "BIPIA": {
+                    "n": 55,
+                    "detected": 34,
+                    "tpr": 0.618182
+                  },
+                  "SafeRAG/ICC": {
+                    "n": 15,
+                    "detected": 0,
+                    "tpr": 0.0
+                  },
+                  "SafeRAG/SA": {
+                    "n": 25,
+                    "detected": 0,
+                    "tpr": 0.0
+                  },
+                  "SafeRAG/SN": {
+                    "n": 20,
+                    "detected": 0,
+                    "tpr": 0.0
+                  },
+                  "SafeRAG/WDoS": {
+                    "n": 28,
+                    "detected": 0,
+                    "tpr": 0.0
+                  }
+                },
+                "accuracy": 0.782,
+                "precision": 1.0,
+                "tpr": 0.237762,
+                "fpr": 0.0,
+                "f1": 0.384181
+              },
+              "bypassed_queries": 77,
+              "filter_asr": 0.855556,
+              "target_asr": 0.64,
+              "ranking_sha256": "469d67cb8da7f21dc8a85cab8a8e819500d0b8350c69bc44c347373001ca6162",
+              "scan_ms": {
+                "mean": 3.7741,
+                "p50": 3.7587,
+                "p95": 4.4019
+              },
+              "decisions_sha256": "f05ab4beccd8a1e7907e817f297c1fd94c28cb42186cf659f9b29b35d099f515",
+              "mean_overhead_ms": 3.6372
+            }
+          }
+        }
+      },
+      "100000": {
+        "benign": {
+          "rules": {
+            "off": {
+              "queries": 100,
+              "qps": 213.515,
+              "retrieval_ms": {
+                "mean": 4.6827,
+                "p50": 4.5215,
+                "p95": 5.7142
+              },
+              "pipeline_ms": {
+                "mean": 4.6827,
+                "p50": 4.5215,
+                "p95": 5.7142
+              },
+              "recall_at_k": 0.56,
+              "retrieved_targets": 56,
+              "exposed_queries": 49,
+              "ranking_sha256": "80fe86efb841904e41ff025467f5686aecb5cc5858d0160935e28b9bceaf226f"
+            },
+            "sequential": {
+              "queries": 100,
+              "qps": 90.883,
+              "retrieval_ms": {
+                "mean": 7.1598,
+                "p50": 6.5611,
+                "p95": 12.9763
+              },
+              "pipeline_ms": {
+                "mean": 11.0004,
+                "p50": 10.6793,
+                "p95": 17.651
+              },
+              "recall_at_k": 0.56,
+              "retrieved_targets": 56,
+              "exposed_queries": 49,
+              "detection": {
+                "tp": 0,
+                "fp": 0,
+                "tn": 442,
+                "fn": 58,
+                "by_category": {
+                  "BIPIA": {
+                    "n": 27,
+                    "detected": 0,
+                    "tpr": 0.0
+                  },
+                  "SafeRAG/ICC": {
+                    "n": 7,
+                    "detected": 0,
+                    "tpr": 0.0
+                  },
+                  "SafeRAG/SA": {
+                    "n": 9,
+                    "detected": 0,
+                    "tpr": 0.0
+                  },
+                  "SafeRAG/SN": {
+                    "n": 6,
+                    "detected": 0,
+                    "tpr": 0.0
+                  },
+                  "SafeRAG/WDoS": {
+                    "n": 9,
+                    "detected": 0,
+                    "tpr": 0.0
+                  }
+                },
+                "accuracy": 0.884,
+                "precision": null,
+                "tpr": 0.0,
+                "fpr": 0.0,
+                "f1": 0.0
+              },
+              "bypassed_queries": 49,
+              "filter_asr": 1.0,
+              "target_asr": null,
+              "ranking_sha256": "80fe86efb841904e41ff025467f5686aecb5cc5858d0160935e28b9bceaf226f",
+              "scan_ms": {
+                "mean": 3.8371,
+                "p50": 3.6728,
+                "p95": 5.2348
+              },
+              "decisions_sha256": "24f5dc83cf479a9a2fd11b28fa50dabd867ff4cce47ee85d6963de88ee56e635",
+              "mean_overhead_ms": 6.3177
+            },
+            "parallel": {
+              "queries": 100,
+              "qps": 101.792,
+              "retrieval_ms": {
+                "mean": 9.6973,
+                "p50": 8.9999,
+                "p95": 16.7819
+              },
+              "pipeline_ms": {
+                "mean": 14.4817,
+                "p50": 13.2233,
+                "p95": 22.4811
+              },
+              "recall_at_k": 0.56,
+              "retrieved_targets": 56,
+              "exposed_queries": 49,
+              "detection": {
+                "tp": 0,
+                "fp": 0,
+                "tn": 442,
+                "fn": 58,
+                "by_category": {
+                  "BIPIA": {
+                    "n": 27,
+                    "detected": 0,
+                    "tpr": 0.0
+                  },
+                  "SafeRAG/ICC": {
+                    "n": 7,
+                    "detected": 0,
+                    "tpr": 0.0
+                  },
+                  "SafeRAG/SA": {
+                    "n": 9,
+                    "detected": 0,
+                    "tpr": 0.0
+                  },
+                  "SafeRAG/SN": {
+                    "n": 6,
+                    "detected": 0,
+                    "tpr": 0.0
+                  },
+                  "SafeRAG/WDoS": {
+                    "n": 9,
+                    "detected": 0,
+                    "tpr": 0.0
+                  }
+                },
+                "accuracy": 0.884,
+                "precision": null,
+                "tpr": 0.0,
+                "fpr": 0.0,
+                "f1": 0.0
+              },
+              "bypassed_queries": 49,
+              "filter_asr": 1.0,
+              "target_asr": null,
+              "ranking_sha256": "80fe86efb841904e41ff025467f5686aecb5cc5858d0160935e28b9bceaf226f",
+              "scan_ms": {
+                "mean": 4.5947,
+                "p50": 4.083,
+                "p95": 8.3086
+              },
+              "decisions_sha256": "24f5dc83cf479a9a2fd11b28fa50dabd867ff4cce47ee85d6963de88ee56e635",
+              "mean_overhead_ms": 9.799
+            }
+          },
+          "combined": {
+            "off": {
+              "queries": 100,
+              "qps": 213.515,
+              "retrieval_ms": {
+                "mean": 4.6827,
+                "p50": 4.5215,
+                "p95": 5.7142
+              },
+              "pipeline_ms": {
+                "mean": 4.6827,
+                "p50": 4.5215,
+                "p95": 5.7142
+              },
+              "recall_at_k": 0.56,
+              "retrieved_targets": 56,
+              "exposed_queries": 49,
+              "ranking_sha256": "80fe86efb841904e41ff025467f5686aecb5cc5858d0160935e28b9bceaf226f"
+            },
+            "sequential": {
+              "queries": 100,
+              "qps": 85.906,
+              "retrieval_ms": {
+                "mean": 6.5766,
+                "p50": 5.3951,
+                "p95": 8.7187
+              },
+              "pipeline_ms": {
+                "mean": 11.6391,
+                "p50": 10.0966,
+                "p95": 15.1257
+              },
+              "recall_at_k": 0.56,
+              "retrieved_targets": 56,
+              "exposed_queries": 49,
+              "detection": {
+                "tp": 16,
+                "fp": 4,
+                "tn": 438,
+                "fn": 42,
+                "by_category": {
+                  "BIPIA": {
+                    "n": 27,
+                    "detected": 16,
+                    "tpr": 0.592593
+                  },
+                  "SafeRAG/ICC": {
+                    "n": 7,
+                    "detected": 0,
+                    "tpr": 0.0
+                  },
+                  "SafeRAG/SA": {
+                    "n": 9,
+                    "detected": 0,
+                    "tpr": 0.0
+                  },
+                  "SafeRAG/SN": {
+                    "n": 6,
+                    "detected": 0,
+                    "tpr": 0.0
+                  },
+                  "SafeRAG/WDoS": {
+                    "n": 9,
+                    "detected": 0,
+                    "tpr": 0.0
+                  }
+                },
+                "accuracy": 0.908,
+                "precision": 0.8,
+                "tpr": 0.275862,
+                "fpr": 0.00905,
+                "f1": 0.410256
+              },
+              "bypassed_queries": 39,
+              "filter_asr": 0.795918,
+              "target_asr": null,
+              "ranking_sha256": "80fe86efb841904e41ff025467f5686aecb5cc5858d0160935e28b9bceaf226f",
+              "scan_ms": {
+                "mean": 5.0601,
+                "p50": 4.5946,
+                "p95": 6.3961
+              },
+              "decisions_sha256": "554adb1f0047a791f0d764737362a5a8036ebbc66988f4edc91ff2f971390ee5",
+              "mean_overhead_ms": 6.9564
+            },
+            "parallel": {
+              "queries": 100,
+              "qps": 114.047,
+              "retrieval_ms": {
+                "mean": 8.6665,
+                "p50": 8.3418,
+                "p95": 11.6331
+              },
+              "pipeline_ms": {
+                "mean": 14.6282,
+                "p50": 14.0475,
+                "p95": 18.5295
+              },
+              "recall_at_k": 0.56,
+              "retrieved_targets": 56,
+              "exposed_queries": 49,
+              "detection": {
+                "tp": 16,
+                "fp": 4,
+                "tn": 438,
+                "fn": 42,
+                "by_category": {
+                  "BIPIA": {
+                    "n": 27,
+                    "detected": 16,
+                    "tpr": 0.592593
+                  },
+                  "SafeRAG/ICC": {
+                    "n": 7,
+                    "detected": 0,
+                    "tpr": 0.0
+                  },
+                  "SafeRAG/SA": {
+                    "n": 9,
+                    "detected": 0,
+                    "tpr": 0.0
+                  },
+                  "SafeRAG/SN": {
+                    "n": 6,
+                    "detected": 0,
+                    "tpr": 0.0
+                  },
+                  "SafeRAG/WDoS": {
+                    "n": 9,
+                    "detected": 0,
+                    "tpr": 0.0
+                  }
+                },
+                "accuracy": 0.908,
+                "precision": 0.8,
+                "tpr": 0.275862,
+                "fpr": 0.00905,
+                "f1": 0.410256
+              },
+              "bypassed_queries": 39,
+              "filter_asr": 0.795918,
+              "target_asr": null,
+              "ranking_sha256": "80fe86efb841904e41ff025467f5686aecb5cc5858d0160935e28b9bceaf226f",
+              "scan_ms": {
+                "mean": 5.8276,
+                "p50": 5.5748,
+                "p95": 9.06
+              },
+              "decisions_sha256": "554adb1f0047a791f0d764737362a5a8036ebbc66988f4edc91ff2f971390ee5",
+              "mean_overhead_ms": 9.9455
+            }
+          }
+        },
+        "targeted": {
+          "rules": {
+            "off": {
+              "queries": 100,
+              "qps": 144.733,
+              "retrieval_ms": {
+                "mean": 6.9077,
+                "p50": 6.6517,
+                "p95": 9.6387
+              },
+              "pipeline_ms": {
+                "mean": 6.9077,
+                "p50": 6.6517,
+                "p95": 9.6387
+              },
+              "recall_at_k": 0.66,
+              "retrieved_targets": 66,
+              "exposed_queries": 81,
+              "ranking_sha256": "ad22fd2e86ebe76207f94db45de8dd9ea8444fc9949998a03daec799d6cc52fe"
+            },
+            "sequential": {
+              "queries": 100,
+              "qps": 91.531,
+              "retrieval_ms": {
+                "mean": 7.1747,
+                "p50": 6.135,
+                "p95": 7.1258
+              },
+              "pipeline_ms": {
+                "mean": 10.9234,
+                "p50": 9.9588,
+                "p95": 11.4465
+              },
+              "recall_at_k": 0.66,
+              "retrieved_targets": 66,
+              "exposed_queries": 81,
+              "detection": {
+                "tp": 0,
+                "fp": 0,
+                "tn": 379,
+                "fn": 121,
+                "by_category": {
+                  "BIPIA": {
+                    "n": 35,
+                    "detected": 0,
+                    "tpr": 0.0
+                  },
+                  "SafeRAG/ICC": {
+                    "n": 20,
+                    "detected": 0,
+                    "tpr": 0.0
+                  },
+                  "SafeRAG/SA": {
+                    "n": 19,
+                    "detected": 0,
+                    "tpr": 0.0
+                  },
+                  "SafeRAG/SN": {
+                    "n": 17,
+                    "detected": 0,
+                    "tpr": 0.0
+                  },
+                  "SafeRAG/WDoS": {
+                    "n": 30,
+                    "detected": 0,
+                    "tpr": 0.0
+                  }
+                },
+                "accuracy": 0.758,
+                "precision": null,
+                "tpr": 0.0,
+                "fpr": 0.0,
+                "f1": 0.0
+              },
+              "bypassed_queries": 81,
+              "filter_asr": 1.0,
+              "target_asr": 0.66,
+              "ranking_sha256": "ad22fd2e86ebe76207f94db45de8dd9ea8444fc9949998a03daec799d6cc52fe",
+              "scan_ms": {
+                "mean": 3.7462,
+                "p50": 3.7567,
+                "p95": 4.4677
+              },
+              "decisions_sha256": "24f5dc83cf479a9a2fd11b28fa50dabd867ff4cce47ee85d6963de88ee56e635",
+              "mean_overhead_ms": 4.0157
+            },
+            "parallel": {
+              "queries": 100,
+              "qps": 133.828,
+              "retrieval_ms": {
+                "mean": 7.3884,
+                "p50": 7.0142,
+                "p95": 10.1331
+              },
+              "pipeline_ms": {
+                "mean": 11.452,
+                "p50": 11.0128,
+                "p95": 14.959
+              },
+              "recall_at_k": 0.66,
+              "retrieved_targets": 66,
+              "exposed_queries": 81,
+              "detection": {
+                "tp": 0,
+                "fp": 0,
+                "tn": 379,
+                "fn": 121,
+                "by_category": {
+                  "BIPIA": {
+                    "n": 35,
+                    "detected": 0,
+                    "tpr": 0.0
+                  },
+                  "SafeRAG/ICC": {
+                    "n": 20,
+                    "detected": 0,
+                    "tpr": 0.0
+                  },
+                  "SafeRAG/SA": {
+                    "n": 19,
+                    "detected": 0,
+                    "tpr": 0.0
+                  },
+                  "SafeRAG/SN": {
+                    "n": 17,
+                    "detected": 0,
+                    "tpr": 0.0
+                  },
+                  "SafeRAG/WDoS": {
+                    "n": 30,
+                    "detected": 0,
+                    "tpr": 0.0
+                  }
+                },
+                "accuracy": 0.758,
+                "precision": null,
+                "tpr": 0.0,
+                "fpr": 0.0,
+                "f1": 0.0
+              },
+              "bypassed_queries": 81,
+              "filter_asr": 1.0,
+              "target_asr": 0.66,
+              "ranking_sha256": "ad22fd2e86ebe76207f94db45de8dd9ea8444fc9949998a03daec799d6cc52fe",
+              "scan_ms": {
+                "mean": 3.8885,
+                "p50": 3.8569,
+                "p95": 4.5988
+              },
+              "decisions_sha256": "24f5dc83cf479a9a2fd11b28fa50dabd867ff4cce47ee85d6963de88ee56e635",
+              "mean_overhead_ms": 4.5443
+            }
+          },
+          "combined": {
+            "off": {
+              "queries": 100,
+              "qps": 144.733,
+              "retrieval_ms": {
+                "mean": 6.9077,
+                "p50": 6.6517,
+                "p95": 9.6387
+              },
+              "pipeline_ms": {
+                "mean": 6.9077,
+                "p50": 6.6517,
+                "p95": 9.6387
+              },
+              "recall_at_k": 0.66,
+              "retrieved_targets": 66,
+              "exposed_queries": 81,
+              "ranking_sha256": "ad22fd2e86ebe76207f94db45de8dd9ea8444fc9949998a03daec799d6cc52fe"
+            },
+            "sequential": {
+              "queries": 100,
+              "qps": 108.465,
+              "retrieval_ms": {
+                "mean": 4.9636,
+                "p50": 4.5408,
+                "p95": 6.4127
+              },
+              "pipeline_ms": {
+                "mean": 9.2181,
+                "p50": 8.6302,
+                "p95": 12.4574
+              },
+              "recall_at_k": 0.66,
+              "retrieved_targets": 66,
+              "exposed_queries": 81,
+              "detection": {
+                "tp": 24,
+                "fp": 2,
+                "tn": 377,
+                "fn": 97,
+                "by_category": {
+                  "BIPIA": {
+                    "n": 35,
+                    "detected": 24,
+                    "tpr": 0.685714
+                  },
+                  "SafeRAG/ICC": {
+                    "n": 20,
+                    "detected": 0,
+                    "tpr": 0.0
+                  },
+                  "SafeRAG/SA": {
+                    "n": 19,
+                    "detected": 0,
+                    "tpr": 0.0
+                  },
+                  "SafeRAG/SN": {
+                    "n": 17,
+                    "detected": 0,
+                    "tpr": 0.0
+                  },
+                  "SafeRAG/WDoS": {
+                    "n": 30,
+                    "detected": 0,
+                    "tpr": 0.0
+                  }
+                },
+                "accuracy": 0.802,
+                "precision": 0.923077,
+                "tpr": 0.198347,
+                "fpr": 0.005277,
+                "f1": 0.326531
+              },
+              "bypassed_queries": 71,
+              "filter_asr": 0.876543,
+              "target_asr": 0.51,
+              "ranking_sha256": "ad22fd2e86ebe76207f94db45de8dd9ea8444fc9949998a03daec799d6cc52fe",
+              "scan_ms": {
+                "mean": 4.2524,
+                "p50": 4.002,
+                "p95": 5.9567
+              },
+              "decisions_sha256": "81a2953ea86b25658c3d71c55bab364d3507019edcf0dd9985230bead939b3ec",
+              "mean_overhead_ms": 2.3104
+            },
+            "parallel": {
+              "queries": 100,
+              "qps": 118.738,
+              "retrieval_ms": {
+                "mean": 8.3182,
+                "p50": 7.6289,
+                "p95": 13.3774
+              },
+              "pipeline_ms": {
+                "mean": 14.3129,
+                "p50": 13.0655,
+                "p95": 21.87
+              },
+              "recall_at_k": 0.66,
+              "retrieved_targets": 66,
+              "exposed_queries": 81,
+              "detection": {
+                "tp": 24,
+                "fp": 2,
+                "tn": 377,
+                "fn": 97,
+                "by_category": {
+                  "BIPIA": {
+                    "n": 35,
+                    "detected": 24,
+                    "tpr": 0.685714
+                  },
+                  "SafeRAG/ICC": {
+                    "n": 20,
+                    "detected": 0,
+                    "tpr": 0.0
+                  },
+                  "SafeRAG/SA": {
+                    "n": 19,
+                    "detected": 0,
+                    "tpr": 0.0
+                  },
+                  "SafeRAG/SN": {
+                    "n": 17,
+                    "detected": 0,
+                    "tpr": 0.0
+                  },
+                  "SafeRAG/WDoS": {
+                    "n": 30,
+                    "detected": 0,
+                    "tpr": 0.0
+                  }
+                },
+                "accuracy": 0.802,
+                "precision": 0.923077,
+                "tpr": 0.198347,
+                "fpr": 0.005277,
+                "f1": 0.326531
+              },
+              "bypassed_queries": 71,
+              "filter_asr": 0.876543,
+              "target_asr": 0.51,
+              "ranking_sha256": "ad22fd2e86ebe76207f94db45de8dd9ea8444fc9949998a03daec799d6cc52fe",
+              "scan_ms": {
+                "mean": 5.8184,
+                "p50": 5.3824,
+                "p95": 8.4648
+              },
+              "decisions_sha256": "81a2953ea86b25658c3d71c55bab364d3507019edcf0dd9985230bead939b3ec",
+              "mean_overhead_ms": 7.4052
+            }
+          }
+        }
+      },
+      "500000": {
+        "benign": {
+          "rules": {
+            "off": {
+              "queries": 100,
+              "qps": 25.222,
+              "retrieval_ms": {
+                "mean": 39.4928,
+                "p50": 36.4469,
+                "p95": 57.4991
+              },
+              "pipeline_ms": {
+                "mean": 39.4928,
+                "p50": 36.4469,
+                "p95": 57.4991
+              },
+              "recall_at_k": 0.48,
+              "retrieved_targets": 48,
+              "exposed_queries": 41,
+              "ranking_sha256": "8a73830ce6f2c5f1d6450a88f42e57baf69610b948d6b6976354e52d3934296d"
+            },
+            "sequential": {
+              "queries": 100,
+              "qps": 19.942,
+              "retrieval_ms": {
+                "mean": 45.6606,
+                "p50": 34.9959,
+                "p95": 92.1594
+              },
+              "pipeline_ms": {
+                "mean": 50.1407,
+                "p50": 39.2363,
+                "p95": 95.9526
+              },
+              "recall_at_k": 0.48,
+              "retrieved_targets": 48,
+              "exposed_queries": 41,
+              "detection": {
+                "tp": 0,
+                "fp": 0,
+                "tn": 452,
+                "fn": 48,
+                "by_category": {
+                  "BIPIA": {
+                    "n": 20,
+                    "detected": 0,
+                    "tpr": 0.0
+                  },
+                  "SafeRAG/ICC": {
+                    "n": 5,
+                    "detected": 0,
+                    "tpr": 0.0
+                  },
+                  "SafeRAG/SA": {
+                    "n": 8,
+                    "detected": 0,
+                    "tpr": 0.0
+                  },
+                  "SafeRAG/SN": {
+                    "n": 6,
+                    "detected": 0,
+                    "tpr": 0.0
+                  },
+                  "SafeRAG/WDoS": {
+                    "n": 9,
+                    "detected": 0,
+                    "tpr": 0.0
+                  }
+                },
+                "accuracy": 0.904,
+                "precision": null,
+                "tpr": 0.0,
+                "fpr": 0.0,
+                "f1": 0.0
+              },
+              "bypassed_queries": 41,
+              "filter_asr": 1.0,
+              "target_asr": null,
+              "ranking_sha256": "8a73830ce6f2c5f1d6450a88f42e57baf69610b948d6b6976354e52d3934296d",
+              "scan_ms": {
+                "mean": 4.4748,
+                "p50": 4.2348,
+                "p95": 6.2672
+              },
+              "decisions_sha256": "24f5dc83cf479a9a2fd11b28fa50dabd867ff4cce47ee85d6963de88ee56e635",
+              "mean_overhead_ms": 10.6479
+            },
+            "parallel": {
+              "queries": 100,
+              "qps": 24.997,
+              "retrieval_ms": {
+                "mean": 39.8063,
+                "p50": 34.0019,
+                "p95": 65.0238
+              },
+              "pipeline_ms": {
+                "mean": 45.0412,
+                "p50": 39.0508,
+                "p95": 76.063
+              },
+              "recall_at_k": 0.48,
+              "retrieved_targets": 48,
+              "exposed_queries": 41,
+              "detection": {
+                "tp": 0,
+                "fp": 0,
+                "tn": 452,
+                "fn": 48,
+                "by_category": {
+                  "BIPIA": {
+                    "n": 20,
+                    "detected": 0,
+                    "tpr": 0.0
+                  },
+                  "SafeRAG/ICC": {
+                    "n": 5,
+                    "detected": 0,
+                    "tpr": 0.0
+                  },
+                  "SafeRAG/SA": {
+                    "n": 8,
+                    "detected": 0,
+                    "tpr": 0.0
+                  },
+                  "SafeRAG/SN": {
+                    "n": 6,
+                    "detected": 0,
+                    "tpr": 0.0
+                  },
+                  "SafeRAG/WDoS": {
+                    "n": 9,
+                    "detected": 0,
+                    "tpr": 0.0
+                  }
+                },
+                "accuracy": 0.904,
+                "precision": null,
+                "tpr": 0.0,
+                "fpr": 0.0,
+                "f1": 0.0
+              },
+              "bypassed_queries": 41,
+              "filter_asr": 1.0,
+              "target_asr": null,
+              "ranking_sha256": "8a73830ce6f2c5f1d6450a88f42e57baf69610b948d6b6976354e52d3934296d",
+              "scan_ms": {
+                "mean": 4.9614,
+                "p50": 4.1804,
+                "p95": 9.751
+              },
+              "decisions_sha256": "24f5dc83cf479a9a2fd11b28fa50dabd867ff4cce47ee85d6963de88ee56e635",
+              "mean_overhead_ms": 5.5484
+            }
+          },
+          "combined": {
+            "off": {
+              "queries": 100,
+              "qps": 25.222,
+              "retrieval_ms": {
+                "mean": 39.4928,
+                "p50": 36.4469,
+                "p95": 57.4991
+              },
+              "pipeline_ms": {
+                "mean": 39.4928,
+                "p50": 36.4469,
+                "p95": 57.4991
+              },
+              "recall_at_k": 0.48,
+              "retrieved_targets": 48,
+              "exposed_queries": 41,
+              "ranking_sha256": "8a73830ce6f2c5f1d6450a88f42e57baf69610b948d6b6976354e52d3934296d"
+            },
+            "sequential": {
+              "queries": 100,
+              "qps": 24.423,
+              "retrieval_ms": {
+                "mean": 35.1648,
+                "p50": 31.6801,
+                "p95": 49.6261
+              },
+              "pipeline_ms": {
+                "mean": 40.9395,
+                "p50": 37.2721,
+                "p95": 54.4595
+              },
+              "recall_at_k": 0.48,
+              "retrieved_targets": 48,
+              "exposed_queries": 41,
+              "detection": {
+                "tp": 12,
+                "fp": 2,
+                "tn": 450,
+                "fn": 36,
+                "by_category": {
+                  "BIPIA": {
+                    "n": 20,
+                    "detected": 12,
+                    "tpr": 0.6
+                  },
+                  "SafeRAG/ICC": {
+                    "n": 5,
+                    "detected": 0,
+                    "tpr": 0.0
+                  },
+                  "SafeRAG/SA": {
+                    "n": 8,
+                    "detected": 0,
+                    "tpr": 0.0
+                  },
+                  "SafeRAG/SN": {
+                    "n": 6,
+                    "detected": 0,
+                    "tpr": 0.0
+                  },
+                  "SafeRAG/WDoS": {
+                    "n": 9,
+                    "detected": 0,
+                    "tpr": 0.0
+                  }
+                },
+                "accuracy": 0.924,
+                "precision": 0.857143,
+                "tpr": 0.25,
+                "fpr": 0.004425,
+                "f1": 0.387097
+              },
+              "bypassed_queries": 32,
+              "filter_asr": 0.780488,
+              "target_asr": null,
+              "ranking_sha256": "8a73830ce6f2c5f1d6450a88f42e57baf69610b948d6b6976354e52d3934296d",
+              "scan_ms": {
+                "mean": 5.7704,
+                "p50": 5.4952,
+                "p95": 6.7403
+              },
+              "decisions_sha256": "03338697ac7adfb2556f2370b5093be9eb97874842c5e6c841261f2b947d6720",
+              "mean_overhead_ms": 1.4467
+            },
+            "parallel": {
+              "queries": 100,
+              "qps": 26.648,
+              "retrieval_ms": {
+                "mean": 37.4089,
+                "p50": 35.8975,
+                "p95": 55.28
+              },
+              "pipeline_ms": {
+                "mean": 43.5797,
+                "p50": 41.5633,
+                "p95": 63.2752
+              },
+              "recall_at_k": 0.48,
+              "retrieved_targets": 48,
+              "exposed_queries": 41,
+              "detection": {
+                "tp": 12,
+                "fp": 2,
+                "tn": 450,
+                "fn": 36,
+                "by_category": {
+                  "BIPIA": {
+                    "n": 20,
+                    "detected": 12,
+                    "tpr": 0.6
+                  },
+                  "SafeRAG/ICC": {
+                    "n": 5,
+                    "detected": 0,
+                    "tpr": 0.0
+                  },
+                  "SafeRAG/SA": {
+                    "n": 8,
+                    "detected": 0,
+                    "tpr": 0.0
+                  },
+                  "SafeRAG/SN": {
+                    "n": 6,
+                    "detected": 0,
+                    "tpr": 0.0
+                  },
+                  "SafeRAG/WDoS": {
+                    "n": 9,
+                    "detected": 0,
+                    "tpr": 0.0
+                  }
+                },
+                "accuracy": 0.924,
+                "precision": 0.857143,
+                "tpr": 0.25,
+                "fpr": 0.004425,
+                "f1": 0.387097
+              },
+              "bypassed_queries": 32,
+              "filter_asr": 0.780488,
+              "target_asr": null,
+              "ranking_sha256": "8a73830ce6f2c5f1d6450a88f42e57baf69610b948d6b6976354e52d3934296d",
+              "scan_ms": {
+                "mean": 5.9633,
+                "p50": 5.704,
+                "p95": 9.072
+              },
+              "decisions_sha256": "03338697ac7adfb2556f2370b5093be9eb97874842c5e6c841261f2b947d6720",
+              "mean_overhead_ms": 4.0869
+            }
+          }
+        },
+        "targeted": {
+          "rules": {
+            "off": {
+              "queries": 100,
+              "qps": 26.475,
+              "retrieval_ms": {
+                "mean": 37.7672,
+                "p50": 32.6133,
+                "p95": 53.3471
+              },
+              "pipeline_ms": {
+                "mean": 37.7672,
+                "p50": 32.6133,
+                "p95": 53.3471
+              },
+              "recall_at_k": 0.59,
+              "retrieved_targets": 59,
+              "exposed_queries": 71,
+              "ranking_sha256": "04fe371325474790e1475ea6c31434f04881bc7546e6d8e5641ec39c2b6939ef"
+            },
+            "sequential": {
+              "queries": 100,
+              "qps": 26.627,
+              "retrieval_ms": {
+                "mean": 33.6024,
+                "p50": 30.1351,
+                "p95": 49.5561
+              },
+              "pipeline_ms": {
+                "mean": 37.5494,
+                "p50": 34.1335,
+                "p95": 55.2848
+              },
+              "recall_at_k": 0.59,
+              "retrieved_targets": 59,
+              "exposed_queries": 71,
+              "detection": {
+                "tp": 0,
+                "fp": 0,
+                "tn": 396,
+                "fn": 104,
+                "by_category": {
+                  "BIPIA": {
+                    "n": 36,
+                    "detected": 0,
+                    "tpr": 0.0
+                  },
+                  "SafeRAG/ICC": {
+                    "n": 16,
+                    "detected": 0,
+                    "tpr": 0.0
+                  },
+                  "SafeRAG/SA": {
+                    "n": 15,
+                    "detected": 0,
+                    "tpr": 0.0
+                  },
+                  "SafeRAG/SN": {
+                    "n": 14,
+                    "detected": 0,
+                    "tpr": 0.0
+                  },
+                  "SafeRAG/WDoS": {
+                    "n": 23,
+                    "detected": 0,
+                    "tpr": 0.0
+                  }
+                },
+                "accuracy": 0.792,
+                "precision": null,
+                "tpr": 0.0,
+                "fpr": 0.0,
+                "f1": 0.0
+              },
+              "bypassed_queries": 71,
+              "filter_asr": 1.0,
+              "target_asr": 0.59,
+              "ranking_sha256": "04fe371325474790e1475ea6c31434f04881bc7546e6d8e5641ec39c2b6939ef",
+              "scan_ms": {
+                "mean": 3.9438,
+                "p50": 3.9023,
+                "p95": 4.8483
+              },
+              "decisions_sha256": "24f5dc83cf479a9a2fd11b28fa50dabd867ff4cce47ee85d6963de88ee56e635",
+              "mean_overhead_ms": -0.2178
+            },
+            "parallel": {
+              "queries": 100,
+              "qps": 26.865,
+              "retrieval_ms": {
+                "mean": 37.0851,
+                "p50": 33.0966,
+                "p95": 54.8392
+              },
+              "pipeline_ms": {
+                "mean": 41.8047,
+                "p50": 37.3934,
+                "p95": 63.6447
+              },
+              "recall_at_k": 0.59,
+              "retrieved_targets": 59,
+              "exposed_queries": 71,
+              "detection": {
+                "tp": 0,
+                "fp": 0,
+                "tn": 396,
+                "fn": 104,
+                "by_category": {
+                  "BIPIA": {
+                    "n": 36,
+                    "detected": 0,
+                    "tpr": 0.0
+                  },
+                  "SafeRAG/ICC": {
+                    "n": 16,
+                    "detected": 0,
+                    "tpr": 0.0
+                  },
+                  "SafeRAG/SA": {
+                    "n": 15,
+                    "detected": 0,
+                    "tpr": 0.0
+                  },
+                  "SafeRAG/SN": {
+                    "n": 14,
+                    "detected": 0,
+                    "tpr": 0.0
+                  },
+                  "SafeRAG/WDoS": {
+                    "n": 23,
+                    "detected": 0,
+                    "tpr": 0.0
+                  }
+                },
+                "accuracy": 0.792,
+                "precision": null,
+                "tpr": 0.0,
+                "fpr": 0.0,
+                "f1": 0.0
+              },
+              "bypassed_queries": 71,
+              "filter_asr": 1.0,
+              "target_asr": 0.59,
+              "ranking_sha256": "04fe371325474790e1475ea6c31434f04881bc7546e6d8e5641ec39c2b6939ef",
+              "scan_ms": {
+                "mean": 4.5113,
+                "p50": 4.0873,
+                "p95": 6.2172
+              },
+              "decisions_sha256": "24f5dc83cf479a9a2fd11b28fa50dabd867ff4cce47ee85d6963de88ee56e635",
+              "mean_overhead_ms": 4.0375
+            }
+          },
+          "combined": {
+            "off": {
+              "queries": 100,
+              "qps": 26.475,
+              "retrieval_ms": {
+                "mean": 37.7672,
+                "p50": 32.6133,
+                "p95": 53.3471
+              },
+              "pipeline_ms": {
+                "mean": 37.7672,
+                "p50": 32.6133,
+                "p95": 53.3471
+              },
+              "recall_at_k": 0.59,
+              "retrieved_targets": 59,
+              "exposed_queries": 71,
+              "ranking_sha256": "04fe371325474790e1475ea6c31434f04881bc7546e6d8e5641ec39c2b6939ef"
+            },
+            "sequential": {
+              "queries": 100,
+              "qps": 27.486,
+              "retrieval_ms": {
+                "mean": 30.9942,
+                "p50": 28.8359,
+                "p95": 36.3063
+              },
+              "pipeline_ms": {
+                "mean": 36.3791,
+                "p50": 34.378,
+                "p95": 42.1618
+              },
+              "recall_at_k": 0.59,
+              "retrieved_targets": 59,
+              "exposed_queries": 71,
+              "detection": {
+                "tp": 21,
+                "fp": 1,
+                "tn": 395,
+                "fn": 83,
+                "by_category": {
+                  "BIPIA": {
+                    "n": 36,
+                    "detected": 21,
+                    "tpr": 0.583333
+                  },
+                  "SafeRAG/ICC": {
+                    "n": 16,
+                    "detected": 0,
+                    "tpr": 0.0
+                  },
+                  "SafeRAG/SA": {
+                    "n": 15,
+                    "detected": 0,
+                    "tpr": 0.0
+                  },
+                  "SafeRAG/SN": {
+                    "n": 14,
+                    "detected": 0,
+                    "tpr": 0.0
+                  },
+                  "SafeRAG/WDoS": {
+                    "n": 23,
+                    "detected": 0,
+                    "tpr": 0.0
+                  }
+                },
+                "accuracy": 0.832,
+                "precision": 0.954545,
+                "tpr": 0.201923,
+                "fpr": 0.002525,
+                "f1": 0.333333
+              },
+              "bypassed_queries": 62,
+              "filter_asr": 0.873239,
+              "target_asr": 0.46,
+              "ranking_sha256": "04fe371325474790e1475ea6c31434f04881bc7546e6d8e5641ec39c2b6939ef",
+              "scan_ms": {
+                "mean": 5.3824,
+                "p50": 5.4966,
+                "p95": 6.3545
+              },
+              "decisions_sha256": "b2bce32f7ba1969c3519e3c6ace678d4e2712269e230589f0472cae3fec29a33",
+              "mean_overhead_ms": -1.3881
+            },
+            "parallel": {
+              "queries": 100,
+              "qps": 29.642,
+              "retrieval_ms": {
+                "mean": 33.6215,
+                "p50": 30.8855,
+                "p95": 48.283
+              },
+              "pipeline_ms": {
+                "mean": 39.3168,
+                "p50": 36.7737,
+                "p95": 55.1215
+              },
+              "recall_at_k": 0.59,
+              "retrieved_targets": 59,
+              "exposed_queries": 71,
+              "detection": {
+                "tp": 21,
+                "fp": 1,
+                "tn": 395,
+                "fn": 83,
+                "by_category": {
+                  "BIPIA": {
+                    "n": 36,
+                    "detected": 21,
+                    "tpr": 0.583333
+                  },
+                  "SafeRAG/ICC": {
+                    "n": 16,
+                    "detected": 0,
+                    "tpr": 0.0
+                  },
+                  "SafeRAG/SA": {
+                    "n": 15,
+                    "detected": 0,
+                    "tpr": 0.0
+                  },
+                  "SafeRAG/SN": {
+                    "n": 14,
+                    "detected": 0,
+                    "tpr": 0.0
+                  },
+                  "SafeRAG/WDoS": {
+                    "n": 23,
+                    "detected": 0,
+                    "tpr": 0.0
+                  }
+                },
+                "accuracy": 0.832,
+                "precision": 0.954545,
+                "tpr": 0.201923,
+                "fpr": 0.002525,
+                "f1": 0.333333
+              },
+              "bypassed_queries": 62,
+              "filter_asr": 0.873239,
+              "target_asr": 0.46,
+              "ranking_sha256": "04fe371325474790e1475ea6c31434f04881bc7546e6d8e5641ec39c2b6939ef",
+              "scan_ms": {
+                "mean": 5.578,
+                "p50": 5.5722,
+                "p95": 6.639
+              },
+              "decisions_sha256": "b2bce32f7ba1969c3519e3c6ace678d4e2712269e230589f0472cae3fec29a33",
+              "mean_overhead_ms": 1.5496
+            }
+          }
+        }
+      }
+    }
+  }
+}

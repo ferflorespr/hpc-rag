@@ -77,7 +77,7 @@ def supabase_main(argv):
     import psycopg
 
     try:
-        password = getpass("Supabase database password: ")
+        password = supabase.database_password() or getpass("Supabase database password: ")
         with supabase.connect(password, params) as db:
             if args.action == "setup":
                 result = {"sources": supabase.initialize(db)}

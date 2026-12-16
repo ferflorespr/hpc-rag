@@ -22,3 +22,7 @@ compare: openmp
 .PHONY: viewer
 viewer:
 	$(PYTHON) -m streamlit run secure_rag/viewer/app.py
+
+build/encode: native/encode.cpp
+	mkdir -p build
+	$(CXX) -O3 -std=c++17 $< -o $@ $(OMP_FLAGS)

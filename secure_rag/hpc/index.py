@@ -101,13 +101,17 @@ class Index:
             return []
         vector = embed([tokenize(query)], self.device)[0]
         scores = self.matrix.mv(vector)
-        k = min(len(self.entries), limit)
-        # Resolve cutoff ties in document order, including across MPI partitions.
-        values, indices = scores.topk(min(k + 1, len(self.entries)))
-        values, indices = values.tolist(), indices.tolist()
-        if len(values) > k and values[k - 1] == values[k]:
-            first = values.index(values[k])
-            tied = torch.nonzero(scores == values[k]).flatten()[:k - first]
-            indices = indices[:first] + tied.tolist()
-        hits = [Hit(*self.entries[i], s) for i, s in zip(indices[:k], values[:k])]
+        hits = [Hit(*self.entries[i], s) for i, s in top_scores(scores, limit)]
         return sorted(hits, key=lambda h: h.key)
+
+
+def top_scores(scores, limit):
+    k = min(len(scores), limit)
+    # Resolve cutoff ties in document order, including across MPI partitions.
+    values, indices = scores.topk(min(k + 1, len(scores)))
+    values, indices = values.tolist(), indices.tolist()
+    if len(values) > k and values[k - 1] == values[k]:
+        first = values.index(values[k])
+        tied = torch.nonzero(scores == values[k]).flatten()[:k - first]
+        indices = indices[:first] + tied.tolist()
+    return zip(indices[:k], values[:k])

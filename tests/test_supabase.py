@@ -1,3 +1,4 @@
+import importlib.util
 import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -68,3 +69,14 @@ class SupabaseTests(unittest.TestCase):
         self.assertEqual(rows.count("::extensions.vector"), 4)
         for source in ("MAIL-47", "OBS-72", "INC-2081", "INC-1042"):
             self.assertIn(f"('demo', '{source}', 0,", rows)
+
+    @unittest.skipUnless(importlib.util.find_spec("psycopg"), "requires psycopg")
+    @patch.dict("os.environ", {"SUPABASE_DB_PASSWORD": "from-environment"})
+    @patch("psycopg.connect")
+    def test_password_environment_default(self, connect):
+        params = supabase.parameters(REF, HOST)
+        supabase.connect(params=params)
+        self.assertEqual(connect.call_args.kwargs["password"], "from-environment")
+        supabase.connect("explicit", params)
+        self.assertEqual(connect.call_args.kwargs["password"], "explicit")
+        self.assertNotIn("password", params)

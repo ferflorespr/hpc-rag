@@ -12,9 +12,9 @@ def elapsed(start):
     return round((perf_counter() - start) * 1000, 2)
 
 
-def retrieve(db, group, question, *, trace=None, progress=None):
+def retrieve(db, group, question, *, trace=None, progress=None, search=None, models=ollama):
     start = perf_counter()
-    vector, = ollama.embed([question])
+    vector, = models.embed([question])
     if trace is not None:
         trace["embedding_ms"] = elapsed(start)
     if progress:
@@ -22,13 +22,13 @@ def retrieve(db, group, question, *, trace=None, progress=None):
     start = perf_counter()
     tokens = re.findall(r"[\w]+(?:[.@:-][\w]+)*", question.lower())
     params = {"vec": vector, "group": group, "words": " OR ".join(tokens)}
-    rows = db.execute(SEARCH, params).fetchall()
+    rows = search(params) if search else db.execute(SEARCH, params).fetchall()
     if trace is not None:
         trace["search_ms"] = elapsed(start)
     return rows
 
 
-def ask(db, group, question, *, trace=None, progress=None):
+def ask(db, group, question, *, trace=None, progress=None, search=None, models=ollama):
     if not question.strip() or len(question) > 800 or "\0" in question:
         raise ValueError("Expected 1 to 800 characters")
     if trace is not None:
@@ -38,7 +38,7 @@ def ask(db, group, question, *, trace=None, progress=None):
     start = perf_counter()
     with ThreadPoolExecutor(max_workers=1) as workers:
         check = workers.submit(scan, question)
-        hits = retrieve(db, group, question, trace=trace, progress=progress)
+        hits = retrieve(db, group, question, trace=trace, progress=progress, search=search, models=models)
         flags = check.result()
     screen_start = perf_counter()
     if trace is not None:
@@ -75,13 +75,13 @@ def ask(db, group, question, *, trace=None, progress=None):
     if progress and rerank:
         progress("Reranking screened passages")
     stage = perf_counter()
-    ranked = ollama.rerank(question, safe) if safe else []
+    ranked = models.rerank(question, safe) if safe else []
     rerank_ms = elapsed(stage) if rerank else 0.0
     generate = bool(ranked) and not (len(ranked) == 1 and required)
     if progress and generate:
         progress("Generating and validating the answer")
     stage = perf_counter()
-    result = ollama.answer(question, ranked) if ranked else None
+    result = models.answer(question, ranked) if ranked else None
     answer_ms = elapsed(stage) if ranked else None
     status = "answered" if result else "unsupported_output" if ranked else "no_evidence"
     total_ms = elapsed(start)
