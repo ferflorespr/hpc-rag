@@ -11,7 +11,7 @@ from torch.nn.functional import normalize
 
 from .corpus import Document
 
-CHUNKER = Path(__file__).resolve().parents[1] / "build" / "chunk"
+CHUNKER = Path(__file__).resolve().parents[2] / "build" / "chunk"
 DIMENSION = 2048
 BATCH = 512
 

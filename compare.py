@@ -8,7 +8,7 @@ from pathlib import Path
 
 import torch
 
-from main import positive
+from secure_rag.controllers.hpc import positive
 
 ROOT = Path(__file__).resolve().parent
 

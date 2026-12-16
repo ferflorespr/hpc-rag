@@ -4,7 +4,7 @@ import json
 from math import isfinite
 import re
 
-from .security import scan
+from ..security import scan
 
 EMBED = "bge-m3:567m"
 QWEN = "qwen3:0.6b"

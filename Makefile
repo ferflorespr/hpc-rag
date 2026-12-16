@@ -18,3 +18,7 @@ test: openmp
 
 compare: openmp
 	$(PYTHON) compare.py --threads $(THREADS)
+
+.PHONY: viewer
+viewer:
+	$(PYTHON) -m streamlit run secure_rag/viewer/app.py

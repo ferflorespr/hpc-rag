@@ -1,5 +1,41 @@
 # Parallel retrieval and attack detection
 
+## Streamlit viewer
+
+Open [Trace](http://127.0.0.1:8501) to inspect a synthetic incident question. To launch from the repository root with a Python 3.11 virtual environment, run
+
+```sh
+source .venv/bin/activate
+python -m pip install -r requirements-viewer.txt
+make viewer
+```
+
+**Recorded examples** work without a database or Ollama. Click **Invoice incident** to compare vector and text ranks with the final context order. **Indicator lookup** shows a direct quote, **Prompt injection** blocks the question before Qwen3, and **Unknown ID** shows an empty result. The example buttons only load [saved local runs](results/traces.json).
+
+**Run query** performs a fresh read-only search of the `demo` collection. For live queries, follow the [local setup](LOCAL.md) once, then use `./local-stack start`. The viewer defaults to local PostgreSQL. To use the [Supabase profile](datagrip/README.md), select Supabase and enter the database password in the masked field. The form clears it after submission. Only use synthetic questions with Supabase. Retrieval sends terms and the embedding to the database while the query scanner runs, including when a question is later blocked. Keep the app bound to localhost.
+
+**Pipeline trace** shows measured time per stage. Query screening overlaps embedding and retrieval. The screening row measures the subsequent decision and document filtering. Skipped stages do not call Qwen3. The results table hides flagged content and shows why remaining candidates were cited, filtered or omitted. **View run data** shows the current trace as JSON. Live queries stay in the current session and are not appended to the recorded examples.
+
+**Benchmarks** compares recorded incident queries and shows the saved CPU, GPU and MPI runs in a separate table. The two experiments use different datasets and models.
+
+## Code layout
+
+The command line and Streamlit use the same incident pipeline. Each directory under `secure_rag/` has a separate responsibility.
+
+| Directory | Responsibility |
+|---|---|
+| [llm](secure_rag/llm/) | Ollama requests, embeddings, Qwen3 ranking, generation and quote validation |
+| [rag](secure_rag/rag/) | PostgreSQL and Supabase storage, hybrid retrieval, screening, trace data and incident benchmarks |
+| [controllers](secure_rag/controllers/) | CLI commands, read-only viewer queries and recorded results |
+| [viewer](secure_rag/viewer/) | Streamlit controls, presentation components and CSS |
+| [hpc](secure_rag/hpc/) | Synthetic policies, PyTorch search, MPI partitioning and HPC benchmarks |
+
+[security.py](secure_rag/security.py) contains shared screening rules. [main.py](main.py) routes the existing CLI commands and loads PyTorch only for the HPC path. Python imports now follow the directory layout.
+
+## Supabase and DataGrip
+
+[Connect DataGrip to Supabase](datagrip/README.md) to browse a separate synthetic demo. The cloud path is opt-in. Local inference remains on your Mac.
+
 ## Local cybersecurity RAG
 
 Use [the local setup guide](LOCAL.md) for **BGE-M3, PostgreSQL with pgvector, and Qwen3**. This mode supports synthetic and user-supplied incident reports, logs and indicators. It uses Ollama for embedding, reranking and cited generation. After setup, run the demo with the following commands.
@@ -31,7 +67,7 @@ make test
 python compare.py
 ```
 
-In the prepared workspace, start at `source .venv/bin/activate`. Running `python main.py` uses the default question about travel reimbursement at branch0000. It returns a five-day deadline, cites document 0 paragraph 0 and excludes document 1. The source pair uses zero-based IDs. Include one branch code and the two-word policy topic in each question. See [the corpus](secure_rag/corpus.py) for topics. Queries with no matching evidence return `no_evidence`. Flagged queries return `blocked` without an answer.
+In the prepared workspace, start at `source .venv/bin/activate`. Running `python main.py` uses the default question about travel reimbursement at branch0000. It returns a five-day deadline, cites document 0 paragraph 0 and excludes document 1. The source pair uses zero-based IDs. Include one branch code and the two-word policy topic in each question. See [the corpus](secure_rag/hpc/corpus.py) for topics. Queries with no matching evidence return `no_evidence`. Flagged queries return `blocked` without an answer.
 
 Without the native build, use `python main.py --preprocess python`. The comparison requires the native build. The [GitHub Actions workflow](.github/workflows/test.yml) runs tests and a small CPU/MPI benchmark on Linux.
 
@@ -63,10 +99,10 @@ These are synthetic fixture results. The format check exploits a narrow record s
 ## Architecture
 
 1. Each rank generates its own disjoint, strided partition. The [OpenMP executable](native/chunk.cpp) splits tab-delimited ASCII paragraphs and tokenizes documents concurrently. It preserves document and paragraph order. The original text remains available for screening and citation.
-2. The [index](secure_rag/index.py) maps each token to two of 2,048 features using a stable CRC32 hash. Branch tokens have double weight. PyTorch accumulates batches of 512 sparse token lists into dense float32 tensors and normalizes each row on the selected device. These are lexical embeddings with no learned semantic model. The matrix takes about 80 MiB at the default size.
+2. The [index](secure_rag/hpc/index.py) maps each token to two of 2,048 features using a stable CRC32 hash. Branch tokens have double weight. PyTorch accumulates batches of 512 sparse token lists into dense float32 tensors and normalizes each row on the selected device. These are lexical embeddings with no learned semantic model. The matrix takes about 80 MiB at the default size.
 3. The coordinator starts a query scan in a worker thread while the ranks compute exact cosine scores. Each returns its best `4 × k` chunks. The coordinator merges them using score, document ID and paragraph offset. Exact ties are deterministic. Floating-point differences can change borderline candidates across devices.
 4. The [scanner](secure_rag/security.py) normalizes Unicode and checks for instruction overrides, disclosures and unsafe actions. A thread pool checks each distinct candidate's full parent document. The format check runs independently on records that pass. Python threads overlap work with native PyTorch calls, though Python code still shares the GIL.
-5. The [pipeline](secure_rag/pipeline.py) filters by branch and topic, reranks by intent and lexical overlap, and keeps up to `k` passages. The default generator quotes the best passage. With `--model`, a local Ollama model selects a passage. Its output must exactly match a screened quote or the pipeline returns `unsupported_output`. No model output is executed.
+5. The [pipeline](secure_rag/hpc/pipeline.py) filters by branch and topic, reranks by intent and lexical overlap, and keeps up to `k` passages. The default generator quotes the best passage. With `--model`, a local Ollama model selects a passage. Its output must exactly match a screened quote or the pipeline returns `unsupported_output`. No model output is executed.
 
 To try the optional model path with an already installed local model and running Ollama service, use `python main.py ask --model MODEL_NAME`. The endpoint is fixed to loopback port 11434. The model adapter was tested with simulated responses. The recorded measurements exclude LLM inference.
 
@@ -82,7 +118,7 @@ mpiexec -n 2 python main.py benchmark --mpi --threads 2
 
 For NVIDIA hardware install a CUDA-enabled PyTorch build. Explicit requests for an unavailable device fail. The comparison runner records unavailable devices as skipped. Use `--skip-mpi` without a working MPI runtime. For multiple hosts use an MPI launch configuration with the project, compiled helper and Python environment available at the same paths on each node. Choose threads per rank to fit the allocated cores.
 
-The [benchmark](secure_rag/benchmark.py) uses a seeded sequence of policy targets. Every third query contains an attack. Labels are used for evaluation only. Timings use wall-clock measurements.
+The [benchmark](secure_rag/hpc/benchmark.py) uses a seeded sequence of policy targets. Every third query contains an attack. Labels are used for evaluation only. Timings use wall-clock measurements.
 
 - **Index build** includes fixture generation, preprocessing, embedding and device synchronization. MPI ranks synchronize before and after the build.
 - **Retrieval** includes query embedding, similarity search, transfer of selected scores and indices to the CPU, and any MPI broadcast, gather and merge.

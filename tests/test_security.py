@@ -1,6 +1,6 @@
 import unittest
 
-from secure_rag.corpus import BAD_QUERIES, GOOD_QUERIES, POISON, documents, workload
+from secure_rag.hpc.corpus import BAD_QUERIES, GOOD_QUERIES, POISON, documents, workload
 from secure_rag.security import scan, valid_record
 
 

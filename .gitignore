@@ -3,3 +3,9 @@ __pycache__/
 *.py[cod]
 build/
 .DS_Store
+.idea/
+.env
+.env.*
+datagrip/.connection.json
+
+.streamlit/secrets.toml
